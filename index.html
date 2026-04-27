@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOPEASE — Modern Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo font-display">SHOPEASE<span>.</span></div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" id="searchInput" placeholder="Search products…">
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+        <button class="icon-btn" id="wishlistToggle" title="Wishlist">
+          🤍
+          <span class="badge" id="wishlistBadge" style="display:none">0</span>
+        </button>
+        <button class="icon-btn" id="cartToggle" title="Cart">
+          🛒
+          <span class="badge" id="cartBadge" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY NAV ===== -->
+  <nav class="category-bar">
+    <div class="category-inner" id="categoryBar"></div>
+  </nav>
+
+  <!-- ===== HERO CAROUSEL ===== -->
+  <section class="hero-carousel" id="heroCarousel">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Slide 1: Electronics Flash Sale -->
+      <div class="carousel-slide" style="--slide-bg1:#1a1714;--slide-bg2:#3d2010;--slide-accent:#e8734a">
+        <div class="slide-deco"
+          style="width:420px;height:420px;top:-80px;right:-80px;background:radial-gradient(circle,rgba(232,115,74,0.25) 0%,transparent 70%)">
+        </div>
+        <div class="slide-deco"
+          style="width:200px;height:200px;bottom:-40px;left:10%;background:radial-gradient(circle,rgba(201,162,39,0.2) 0%,transparent 70%)">
+        </div>
+        <div class="slide-content">
+          <div class="slide-tag">&#x1F525; Flash Sale — Today Only</div>
+          <h2 class="slide-title">Up to <span>50% OFF</span><br>Electronics</h2>
+          <p class="slide-sub">Headphones, keyboards, smartwatches &amp; more. Limited stock.</p>
+          <a href="#products" class="slide-cta" onclick="setCategory('Electronics')">Shop Electronics &#8594;</a>
+        </div>
+        <div class="slide-visual">&#x1F3A7;</div>
+      </div>
+
+      <!-- Slide 2: Fashion New Arrivals -->
+      <div class="carousel-slide" style="--slide-bg1:#0d1f2d;--slide-bg2:#1a3a4a;--slide-accent:#4fc3f7">
+        <div class="slide-deco"
+          style="width:380px;height:380px;top:-70px;right:-50px;background:radial-gradient(circle,rgba(79,195,247,0.22) 0%,transparent 70%)">
+        </div>
+        <div class="slide-content">
+          <div class="slide-tag" style="background:rgba(79,195,247,0.18);color:#4fc3f7">&#x1F195; New Arrivals</div>
+          <h2 class="slide-title">Fresh <span style="color:#4fc3f7">Fashion</span><br>Drops</h2>
+          <p class="slide-sub">Linen shirts, leather bags, slim wallets — the season's best looks.</p>
+          <a href="#products" class="slide-cta" style="background:#4fc3f7;color:#0d1f2d"
+            onclick="setCategory('Fashion')">Explore Fashion &#8594;</a>
+        </div>
+        <div class="slide-visual">&#x1F45C;</div>
+      </div>
+
+      <!-- Slide 3: Kitchen & Home Buy 2 Get 1 -->
+      <div class="carousel-slide" style="--slide-bg1:#1a1f12;--slide-bg2:#2d3d1a;--slide-accent:#8bc34a">
+        <div class="slide-deco"
+          style="width:400px;height:400px;top:-100px;right:-60px;background:radial-gradient(circle,rgba(139,195,74,0.22) 0%,transparent 70%)">
+        </div>
+        <div class="slide-content">
+          <div class="slide-tag" style="background:rgba(139,195,74,0.18);color:#8bc34a">&#x1F33F; Eco Picks</div>
+          <h2 class="slide-title">Buy 2 Get 1 <span style="color:#8bc34a">FREE</span><br>Kitchen &amp; Home</h2>
+          <p class="slide-sub">Bamboo boards, pour-over sets, plant stands — live sustainably.</p>
+          <a href="#products" class="slide-cta" style="background:#8bc34a;color:#1a1f12"
+            onclick="setCategory('Kitchen')">Shop Home &#8594;</a>
+        </div>
+        <div class="slide-visual">&#x1F33F;</div>
+      </div>
+
+      <!-- Slide 4: Sports Fitness Week -->
+      <div class="carousel-slide" style="--slide-bg1:#1f1228;--slide-bg2:#3a1f4a;--slide-accent:#ce93d8">
+        <div class="slide-deco"
+          style="width:380px;height:380px;top:-70px;right:-40px;background:radial-gradient(circle,rgba(206,147,216,0.22) 0%,transparent 70%)">
+        </div>
+        <div class="slide-content">
+          <div class="slide-tag" style="background:rgba(206,147,216,0.18);color:#ce93d8">&#x1F3CB; Fitness Week</div>
+          <h2 class="slide-title">Gear Up &amp; <span style="color:#ce93d8">Save Big</span><br>on Sports</h2>
+          <p class="slide-sub">Yoga mats, running shoes, water bottles — 30% off all sports gear.</p>
+          <a href="#products" class="slide-cta" style="background:#ce93d8;color:#1f1228"
+            onclick="setCategory('Sports')">Shop Sports &#8594;</a>
+        </div>
+        <div class="slide-visual">&#x1F9D8;</div>
+      </div>
+
+      <!-- Slide 5: Free Shipping -->
+      <div class="carousel-slide" style="--slide-bg1:#1f1810;--slide-bg2:#3d2f18;--slide-accent:#ffd54f">
+        <div class="slide-deco"
+          style="width:360px;height:360px;top:-60px;right:-30px;background:radial-gradient(circle,rgba(255,213,79,0.2) 0%,transparent 70%)">
+        </div>
+        <div class="slide-content">
+          <div class="slide-tag" style="background:rgba(255,213,79,0.18);color:#ffd54f">&#x1F69A; Free Shipping</div>
+          <h2 class="slide-title">Orders Over <span style="color:#ffd54f">$100</span><br>Ship Free</h2>
+          <p class="slide-sub">No code needed. Shop furniture, kitchen &amp; more with zero delivery cost.</p>
+          <a href="#products" class="slide-cta" style="background:#ffd54f;color:#1f1810"
+            onclick="setCategory('All')">Browse All &#8594;</a>
+        </div>
+        <div class="slide-visual">&#x1F6CD;&#xFE0F;</div>
+      </div>
+
+    </div>
+
+    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous slide">&#8249;</button>
+    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next slide">&#8250;</button>
+    <div class="carousel-dots" id="carouselDots" role="tablist"></div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main" id="products">
+    <div class="layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="sidebar">
+        <h3 class="font-display">Filters</h3>
+
+        <div class="filter-section">
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <input type="range" id="priceRange" min="0" max="1000" value="1000" step="10">
+            <div class="price-labels">
+              <span>$0</span>
+              <span id="priceLabel">$1000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Minimum Rating</h4>
+          <div class="rating-filter" id="ratingFilter">
+            <button class="rating-pill active" data-rating="0">All</button>
+            <button class="rating-pill" data-rating="3">3+ ⭐</button>
+            <button class="rating-pill" data-rating="4">4+ ⭐</button>
+            <button class="rating-pill" data-rating="4.5">4.5+ ⭐</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <h4>Availability</h4>
+          <label class="filter-option">
+            <input type="checkbox" id="inStockOnly"> In Stock Only
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" id="onSaleOnly"> On Sale
+          </label>
+        </div>
+
+        <button class="clear-filters" onclick="clearFilters()">✕ Clear Filters</button>
+      </aside>
+
+      <!-- PRODUCT AREA -->
+      <div>
+        <div class="products-header">
+          <span class="products-count" id="productsCount">Loading…</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="name">Alphabetical</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== BACKGROUND OVERLAY ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===== CART DRAWER ===== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 class="font-display">My Cart</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-totals">
+        <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+        <div class="cart-row"><span>Shipping</span><span id="cartShipping">$0</span></div>
+        <div class="cart-row total"><span>Total</span><span id="cartTotal">$0</span></div>
+      </div>
+      <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== WISHLIST DRAWER ===== -->
+  <aside class="wishlist-drawer" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="cart-header">
+      <h2 class="font-display">Wishlist</h2>
+      <button class="icon-btn" id="wishlistClose" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="wishlist-items" id="wishlistItems"></div>
+  </aside>
+
+  <!-- ===== QUICK VIEW MODAL ===== -->
+  <div class="modal-overlay" id="quickViewOverlay" role="dialog" aria-modal="true">
+    <div class="modal" style="position:relative">
+      <button class="modal-close" onclick="closeQuickView()" aria-label="Close">✕</button>
+      <div class="modal-img-side">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="modal-info-side">
+        <div class="modal-category" id="modalCategory"></div>
+        <div class="modal-title font-display" id="modalTitle"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-price-old" id="modalPriceOld"></span>
+        </div>
+        <div class="modal-rating" id="modalRating"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-qty">
+          <label>Qty:</label>
+          <div class="modal-qty-controls">
+            <button class="modal-qty-btn" onclick="changeModalQty(-1)" aria-label="Decrease">−</button>
+            <span class="modal-qty-val" id="modalQtyVal">1</span>
+            <button class="modal-qty-btn" onclick="changeModalQty(1)" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <button class="modal-add-btn" onclick="addFromModal()">Add to Cart 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal-overlay" id="checkoutOverlay" role="dialog" aria-modal="true">
+    <div class="checkout-modal" style="position:relative">
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close">✕</button>
+
+      <!-- Left: Form -->
+      <div class="checkout-left">
+        <h2 class="font-display">Checkout</h2>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" type="tel" placeholder="+1 234 567 8900">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input class="form-input" type="text" placeholder="123 Main St">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" type="text" placeholder="New York">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ZIP</label>
+            <input class="form-input" type="text" placeholder="10001">
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:14px">Payment</h3>
+
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input class="form-input" type="text" placeholder="4242 4242 4242 4242" maxlength="19" id="cardNum"
+            oninput="formatCard(this)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input class="form-input" type="text" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input class="form-input" type="text" placeholder="123" maxlength="3">
+          </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">🎉 Place Order</button>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div class="checkout-right">
+        <h2 class="font-display">Order Summary</h2>
+        <div id="checkoutItems"></div>
+        <div class="checkout-divider"></div>
+        <div class="checkout-total-row"><span>Subtotal</span><span id="checkoutSubtotal"></span></div>
+        <div class="checkout-total-row"><span>Shipping</span><span id="checkoutShipping"></span></div>
+        <div class="checkout-total-row grand"><span>Total</span><span id="checkoutTotal"></span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATIONS ===== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ===== SCRIPTS (order matters: data → app → carousel) ===== -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="carousel.js"></script>
+
+</body>
+
+</html>
